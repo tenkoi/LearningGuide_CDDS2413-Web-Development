@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CDDS2413 Web Development — Learning Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0b;
+    --paper: #f5f2eb;
+    --cream: #ede8dc;
+    --accent: #c84b1f;
+    --accent2: #2563a8;
+    --gold: #b8962e;
+    --muted: #7a756a;
+    --border: #d4cfc4;
+    --clo1: #e8f0fb;
+    --clo2: #fef3e8;
+    --clo3: #edf7ed;
+    --clo1b: #2563a8;
+    --clo2b: #c84b1f;
+    --clo3b: #2d7a3a;
+    --week-odd: #faf8f4;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(--ink); font-size: 16px; line-height: 1.65; }
+
+  .top-stripe { height: 5px; background: repeating-linear-gradient(90deg, var(--accent) 0 120px, var(--accent2) 120px 240px, var(--gold) 240px 360px); }
+
+  nav { position: sticky; top: 0; z-index: 100; background: var(--ink); color: #fff; display: flex; align-items: center; padding: 0 3rem; height: 52px; border-bottom: 2px solid var(--accent); }
+  nav .nav-brand { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; opacity: 0.7; margin-right: auto; white-space: nowrap; }
+  nav a { color: #d8d3c9; text-decoration: none; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; padding: 0 1.1rem; height: 52px; display: flex; align-items: center; border-bottom: 3px solid transparent; transition: color 0.2s, border-color 0.2s; white-space: nowrap; }
+  nav a:hover { color: #fff; border-bottom-color: var(--accent); }
+
+  .hero { background: var(--ink); color: #fff; padding: 4rem 3rem 3.5rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 80% at 85% 50%, rgba(37,99,168,0.18) 0%, transparent 70%), radial-gradient(ellipse 40% 60% at 10% 80%, rgba(200,75,31,0.12) 0%, transparent 70%); pointer-events: none; }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem; }
+  .hero-eyebrow::before { content: ''; display: inline-block; width: 28px; height: 2px; background: var(--gold); }
+  .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 1.08; letter-spacing: -0.01em; margin-bottom: 0.5rem; max-width: 700px; }
+  .hero h1 em { font-style: italic; color: #c8bba8; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 2rem 0 1.5rem; }
+  .hero-meta-item { display: flex; align-items: center; gap: 0.45rem; font-size: 0.82rem; color: #c8bba8; }
+  .hero-meta-item strong { color: #fff; font-weight: 500; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .hero-synopsis { margin-top: 2rem; border-left: 3px solid var(--accent); padding: 1rem 1.5rem; background: rgba(255,255,255,0.04); border-radius: 0 4px 4px 0; max-width: 700px; font-size: 0.93rem; line-height: 1.7; color: #d4cec5; }
+  .hero-synopsis strong { color: #fff; font-weight: 600; }
+
+  .section { max-width: 1100px; margin: 0 auto; padding: 3.5rem 3rem; }
+  .section-title { font-family: 'DM Serif Display', serif; font-size: 1.6rem; margin-bottom: 0.3rem; letter-spacing: -0.01em; }
+  .section-subtitle { font-size: 0.83rem; color: var(--muted); font-family: 'DM Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2rem; }
+  hr.divider { border: none; border-top: 1.5px solid var(--border); margin: 0; }
+
+  #overview { background: var(--cream); }
+  .clo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+  .clo-card { background: #fff; border-radius: 8px; padding: 1.6rem; border: 1.5px solid var(--border); position: relative; overflow: hidden; }
+  .clo-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; border-radius: 8px 0 0 8px; }
+  .clo-card.clo1::before { background: var(--clo1b); }
+  .clo-card.clo2::before { background: var(--clo2b); }
+  .clo-card.clo3::before { background: var(--clo3b); }
+  .clo-label { font-family: 'DM Mono', monospace; font-size: 0.65rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 3px; display: inline-block; margin-bottom: 0.85rem; }
+  .clo1 .clo-label { background: var(--clo1); color: var(--clo1b); }
+  .clo2 .clo-label { background: var(--clo2); color: var(--clo2b); }
+  .clo3 .clo-label { background: var(--clo3); color: var(--clo3b); }
+  .clo-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.1rem; margin-bottom: 0.5rem; }
+  .clo-card p { font-size: 0.87rem; color: var(--muted); line-height: 1.6; }
+  .clo-weight { margin-top: 1.1rem; display: flex; align-items: center; gap: 0.6rem; }
+  .weight-bar { flex: 1; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .weight-fill { height: 100%; border-radius: 2px; }
+  .clo1 .weight-fill { background: var(--clo1b); width: 30%; }
+  .clo2 .weight-fill { background: var(--clo2b); width: 30%; }
+  .clo3 .weight-fill { background: var(--clo3b); width: 40%; }
+  .weight-label { font-family: 'DM Mono', monospace; font-size: 0.72rem; font-weight: 500; white-space: nowrap; }
+  .clo1 .weight-label { color: var(--clo1b); }
+  .clo2 .weight-label { color: var(--clo2b); }
+  .clo3 .weight-label { color: var(--clo3b); }
+
+  #modules { background: var(--paper); }
+  .week-item { border: 1.5px solid var(--border); border-radius: 8px; margin-bottom: 0.75rem; background: #fff; overflow: hidden; }
+  .week-header { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 1.1rem; padding: 1rem 1.3rem; cursor: pointer; user-select: none; transition: background 0.15s; }
+  .week-header:hover { background: var(--week-odd); }
+  .week-num { font-family: 'DM Mono', monospace; font-size: 0.65rem; font-weight: 500; letter-spacing: 0.1em; text-align: center; background: var(--ink); color: #fff; border-radius: 4px; padding: 0.3rem 0; line-height: 1.3; }
+  .week-num span { display: block; font-size: 1.1rem; font-weight: 400; font-family: 'DM Serif Display', serif; }
+  .week-title { font-weight: 600; font-size: 0.93rem; line-height: 1.3; }
+  .week-clo-tags { display: flex; gap: 0.3rem; margin-top: 0.25rem; flex-wrap: wrap; }
+  .clo-tag { font-family: 'DM Mono', monospace; font-size: 0.58rem; letter-spacing: 0.1em; font-weight: 500; border-radius: 3px; padding: 0.1rem 0.45rem; }
+  .tag-clo1 { background: var(--clo1); color: var(--clo1b); }
+  .tag-clo2 { background: var(--clo2); color: var(--clo2b); }
+  .tag-clo3 { background: var(--clo3); color: var(--clo3b); }
+  .week-chevron { font-size: 0.85rem; color: var(--muted); transition: transform 0.25s; flex-shrink: 0; }
+  .week-item.open .week-chevron { transform: rotate(180deg); }
+  .week-body { display: none; border-top: 1.5px solid var(--border); padding: 1.3rem 1.3rem 1.3rem 4.9rem; }
+  .week-item.open .week-body { display: block; }
+  .week-concepts { font-size: 0.83rem; color: var(--muted); margin-bottom: 1.2rem; display: flex; align-items: flex-start; gap: 0.5rem; }
+  .week-concepts-label { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); flex-shrink: 0; padding-top: 0.1rem; }
+  .video-list { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+  .video-item { display: flex; align-items: flex-start; gap: 0.9rem; font-size: 0.87rem; padding: 0.7rem 0.9rem; border-radius: 5px; background: var(--week-odd); border: 1px solid var(--border); text-decoration: none; color: inherit; transition: border-color 0.15s, background 0.15s; }
+  .video-item:hover { background: #fff; border-color: var(--accent); }
+  .video-num { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--muted); flex-shrink: 0; padding-top: 0.05rem; min-width: 26px; }
+  .play-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #ff0000; color: #fff; font-size: 0.55rem; flex-shrink: 0; margin-top: 0.05rem; }
+  .video-title { line-height: 1.45; }
+
+  #resources { background: var(--cream); }
+  .resources-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-bottom: 2.5rem; }
+  .resource-card { background: #fff; border: 1.5px solid var(--border); border-radius: 8px; padding: 1.4rem; }
+  .resource-card h4 { font-family: 'DM Serif Display', serif; font-size: 1rem; margin-bottom: 0.8rem; }
+  .resource-card p, .resource-card li { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+  .resource-card ul { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+  .resource-card li::before { content: '→ '; color: var(--accent); font-weight: 600; }
+
+  .note-banner { background: linear-gradient(135deg, #fffbf0 0%, #fff7e6 100%); border: 1.5px solid #e8d9a0; border-radius: 8px; padding: 1.1rem 1.4rem; font-size: 0.85rem; color: #7a6c3a; margin-top: 1.5rem; display: flex; align-items: flex-start; gap: 0.8rem; }
+  .note-icon { font-size: 1.1rem; flex-shrink: 0; }
+
+  .modules-toolbar { display: flex; justify-content: flex-end; margin-bottom: 1rem; }
+  .toggle-all-btn { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; background: none; border: 1.5px solid var(--border); border-radius: 4px; padding: 0.35rem 0.85rem; color: var(--muted); cursor: pointer; transition: border-color 0.2s, color 0.2s; }
+  .toggle-all-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+  footer { background: var(--ink); color: #6b6560; text-align: center; font-size: 0.75rem; padding: 1.5rem 2rem; font-family: 'DM Mono', monospace; letter-spacing: 0.06em; border-top: 2px solid #1f1e1a; }
+  footer strong { color: #a09890; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-inner > * { animation: fadeUp 0.55s ease both; }
+  .hero-inner > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero-inner > *:nth-child(2) { animation-delay: 0.12s; }
+  .hero-inner > *:nth-child(3) { animation-delay: 0.2s; }
+  .hero-inner > *:nth-child(4) { animation-delay: 0.28s; }
+  .hero-inner > *:nth-child(5) { animation-delay: 0.36s; }
+
+  @media (max-width: 700px) {
+    nav { padding: 0 1rem; }
+    nav a { padding: 0 0.6rem; font-size: 0.7rem; }
+    nav .nav-brand { display: none; }
+    .hero { padding: 2.5rem 1.3rem; }
+    .section { padding: 2.5rem 1.3rem; }
+    .week-body { padding-left: 1.3rem; }
+    .week-header { grid-template-columns: 44px 1fr auto; gap: 0.7rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-stripe"></div>
+
+<nav>
+  <div class="nav-brand">CDDS2413 &mdash; UoC / FCAD</div>
+  <a href="#overview">Overview</a>
+  <a href="#syllabus">Syllabus</a>
+  <a href="#modules">Modules</a>
+  <a href="#resources">Resources</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Learning Guide</div>
+    <h1>Web<br><em>Development</em></h1>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><div class="dot"></div><strong>CDDS2413</strong></div>
+      <div class="hero-meta-item"><div class="dot"></div>Faculty of Creative Arts and Design &mdash; <strong>FCAD</strong></div>
+      <div class="hero-meta-item"><div class="dot"></div>University of Cyberjaya &mdash; <strong>UoC</strong></div>
+      <div class="hero-meta-item"><div class="dot"></div>Lecturer: <strong>Mohd Faiz bin Alias</strong></div>
+      <div class="hero-meta-item"><div class="dot"></div>April 2026 Semester &nbsp;·&nbsp; <strong>3 Credits</strong></div>
+    </div>
+    <div class="hero-synopsis">
+      <strong>Course Synopsis:</strong> This course explores developing web design for designers. Learn how to build and configure a self-hosted CMS site with settings, plugins, and themes. Students will learn effective ways to get the most out of any website, including creating and publishing content.
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<div id="overview">
+  <div class="section">
+    <div class="section-subtitle">Course Matrix</div>
+    <h2 class="section-title">Learning Outcomes</h2>
+    <div class="clo-grid">
+      <div class="clo-card clo1">
+        <div class="clo-label">CLO 1 · Comprehension</div>
+        <h3>Website Trends &amp; Emerging Technologies</h3>
+        <p>Understand the evolution of the web, client-server models, no-code vs. custom-code ecosystems, UI/UX principles, and CMS landscape.</p>
+        <div class="clo-weight"><div class="weight-bar"><div class="weight-fill"></div></div><div class="weight-label">Assignment 1 · 30%</div></div>
+      </div>
+      <div class="clo-card clo2">
+        <div class="clo-label">CLO 2 · Practice</div>
+        <h3>Design Execution, HTML/CSS &amp; CMS Mechanics</h3>
+        <p>Apply front-end fundamentals—HTML, CSS, JavaScript—and build, publish, and customise a functional CMS-based website with themes and plugins.</p>
+        <div class="clo-weight"><div class="weight-bar"><div class="weight-fill"></div></div><div class="weight-label">Assignment 2 · 30%</div></div>
+      </div>
+      <div class="clo-card clo3">
+        <div class="clo-label">CLO 3 · Compliance</div>
+        <h3>Web Deployment Best Practices &amp; Final Builds</h3>
+        <p>Demonstrate deployment workflows, security hardening, automated backups, and deliver a complete client-ready website portfolio.</p>
+        <div class="clo-weight"><div class="weight-bar"><div class="weight-fill"></div></div><div class="weight-label">Final Project · 40%</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div id="syllabus">
+  <div class="section">
+    <div class="section-subtitle">Assessment Breakdown</div>
+    <h2 class="section-title">Syllabus at a Glance</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
+      <div style="background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:1.3rem;">
+        <div style="font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--clo1b);margin-bottom:0.5rem;">Assignment 1</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:1.05rem;margin-bottom:0.4rem;">Web Research Report</div>
+        <div style="font-size:0.82rem;color:var(--muted);">CLO 1 — Covers Weeks 1–6. Research on emerging web technologies and UI/UX trends.</div>
+        <div style="margin-top:0.9rem;font-family:'DM Mono',monospace;font-size:1.4rem;color:var(--clo1b);font-weight:500;">30%</div>
+      </div>
+      <div style="background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:1.3rem;">
+        <div style="font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--clo2b);margin-bottom:0.5rem;">Assignment 2</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:1.05rem;margin-bottom:0.4rem;">CMS Website Build</div>
+        <div style="font-size:0.82rem;color:var(--muted);">CLO 2 — Covers Weeks 7–10. Full WordPress site with custom theme, plugins, and content.</div>
+        <div style="margin-top:0.9rem;font-family:'DM Mono',monospace;font-size:1.4rem;color:var(--clo2b);font-weight:500;">30%</div>
+      </div>
+      <div style="background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:1.3rem;">
+        <div style="font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--clo3b);margin-bottom:0.5rem;">Final Project</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:1.05rem;margin-bottom:0.4rem;">Live Deployed Site + Report</div>
+        <div style="font-size:0.82rem;color:var(--muted);">CLO 3 — Covers Weeks 11–13. Deployed, secured, and documented production website.</div>
+        <div style="margin-top:0.9rem;font-family:'DM Mono',monospace;font-size:1.4rem;color:var(--clo3b);font-weight:500;">40%</div>
+      </div>
+      <div style="background:var(--ink);border-radius:8px;padding:1.3rem;color:#fff;">
+        <div style="font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;">Total SLT</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:1.05rem;margin-bottom:0.4rem;">Student Learning Time</div>
+        <div style="font-size:0.82rem;color:#a09890;">3 credit hours across 13 teaching weeks + 1 consultation week.</div>
+        <div style="margin-top:0.9rem;font-family:'DM Mono',monospace;font-size:1.4rem;color:var(--gold);font-weight:500;">120 hrs</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div id="modules">
+  <div class="section">
+    <div class="section-subtitle">Video Tutorial Hub</div>
+    <h2 class="section-title">13-Week Module Matrix</h2>
+    <p style="font-size:0.88rem;color:var(--muted);margin-bottom:1.5rem;max-width:640px;">Each week features three curated YouTube tutorials aligned to session schedules and CLOs. Click any video to open it on YouTube.</p>
+
+    <div class="modules-toolbar">
+      <button class="toggle-all-btn" id="toggleAllBtn" onclick="toggleAll()">Expand All</button>
+    </div>
+
+    <div class="week-list" id="weekList">
+
+      <!-- WEEK 1 -->
+      <div class="week-item" id="w1">
+        <div class="week-header" onclick="toggleWeek('w1')">
+          <div class="week-num">WK<span>01</span></div>
+          <div class="week-title-block">
+            <div class="week-title">Introduction to Web Design &amp; Development</div>
+            <div class="week-clo-tags"><span class="clo-tag tag-clo1">CLO 1</span></div>
+          </div>
+          <div class="week-chevron">▼</div>
+        </div>
+        <div class="week-body">
+          <div class="week-concepts"><span class="week-concepts-label">Concepts&nbsp;</span>Evolution of websites, code vs. no-code era, client-server models.</div>
+          <ul class="video-list">
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=7_LPdttKXPc" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">1.1</div><div class="video-title">How the Internet Works in 5 Minutes — Aaron Titus</div></a></li>
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=BBBOPAU0FuQ" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">1.2</div><div class="video-title">How the Internet Works: Fundamentals of Web Development (Client, Server & DNS)</div></a></li>
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=-dSXvLAwXO0" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">1.3</div><div class="video-title">What is the Client-Server Model? — System Design Concepts</div></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- WEEK 2 -->
+      <div class="week-item" id="w2">
+        <div class="week-header" onclick="toggleWeek('w2')">
+          <div class="week-num">WK<span>02</span></div>
+          <div class="week-title-block">
+            <div class="week-title">UI/UX Principles for Modern Websites</div>
+            <div class="week-clo-tags"><span class="clo-tag tag-clo1">CLO 1</span></div>
+          </div>
+          <div class="week-chevron">▼</div>
+        </div>
+        <div class="week-body">
+          <div class="week-concepts"><span class="week-concepts-label">Concepts&nbsp;</span>Layout structures, typography, modern color systems, and navigation.</div>
+          <ul class="video-list">
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=k37ja_BWdpY" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">2.1</div><div class="video-title">Web Design Trends 2025 — Five Groundbreaking Trends Reshaping the Digital Landscape</div></a></li>
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=8ahnUt_A5eA" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">2.2</div><div class="video-title">Popular Web Design Trends 2025: Color, Typography &amp; Layout Styles Worth Knowing</div></a></li>
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=pzcB-t5qM8w" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">2.3</div><div class="video-title">Web Design Trends 2025 — What Five Designers Are Building &amp; Why</div></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- WEEK 3 -->
+      <div class="week-item" id="w3">
+        <div class="week-header" onclick="toggleWeek('w3')">
+          <div class="week-num">WK<span>03</span></div>
+          <div class="week-title-block">
+            <div class="week-title">Introduction to Front-End Technology</div>
+            <div class="week-clo-tags"><span class="clo-tag tag-clo2">CLO 2</span></div>
+          </div>
+          <div class="week-chevron">▼</div>
+        </div>
+        <div class="week-body">
+          <div class="week-concepts"><span class="week-concepts-label">Concepts&nbsp;</span>HTML, CSS, JavaScript basics, and front-end vs. back-end roles.</div>
+          <ul class="video-list">
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=MBlkKE0GYGg" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">3.1</div><div class="video-title">HTML and CSS For Absolute Beginners — 2024 Crash Course</div></a></li>
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=rAzF2hO7Wgg" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">3.2</div><div class="video-title">Responsive HTML and CSS Website Tutorial From Scratch — Beginner Web Development 2025</div></a></li>
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=ogdtB_m6G5g" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">3.3</div><div class="video-title">JavaScript Tutorial 2025 for Beginners — Full Course in 10 Hours</div></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- WEEK 4 -->
+      <div class="week-item" id="w4">
+        <div class="week-header" onclick="toggleWeek('w4')">
+          <div class="week-num">WK<span>04</span></div>
+          <div class="week-title-block">
+            <div class="week-title">Semantic HTML &amp; Modern Page Structure</div>
+            <div class="week-clo-tags"><span class="clo-tag tag-clo2">CLO 2</span></div>
+          </div>
+          <div class="week-chevron">▼</div>
+        </div>
+        <div class="week-body">
+          <div class="week-concepts"><span class="week-concepts-label">Concepts&nbsp;</span>Structured layouts using &lt;header&gt;, &lt;section&gt;, &lt;article&gt;, &lt;footer&gt; for SEO and accessibility.</div>
+          <ul class="video-list">
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=YOsMJQfwqow" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">4.1</div><div class="video-title">HTML &amp; CSS for Absolute Beginners: Semantic HTML — Kevin Powell (2025)</div></a></li>
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=kX3TfdUqpuU" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">4.2</div><div class="video-title">Semantic HTML Tags — Full Tutorial with HTML5 Semantic Elements (Dave Gray)</div></a></li>
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=o_rsrkqQpCs" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">4.3</div><div class="video-title">Complete HTML &amp; CSS Crash Course for Beginners 2025 — Full 8+ Hours</div></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- WEEK 5 -->
+      <div class="week-item" id="w5">
+        <div class="week-header" onclick="toggleWeek('w5')">
+          <div class="week-num">WK<span>05</span></div>
+          <div class="week-title-block">
+            <div class="week-title">CSS Layout &amp; Responsive Design</div>
+            <div class="week-clo-tags"><span class="clo-tag tag-clo2">CLO 2</span></div>
+          </div>
+          <div class="week-chevron">▼</div>
+        </div>
+        <div class="week-body">
+          <div class="week-concepts"><span class="week-concepts-label">Concepts&nbsp;</span>CSS Box Model, Flexbox, Grid, Media Queries, and Mobile-First layout workflows.</div>
+          <ul class="video-list">
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=JrkUUFjg5zg" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">5.1</div><div class="video-title">CSS Flexbox Tutorial 2025 — Master Flexbox in Minutes</div></a></li>
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=74zeb--xg1U" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">5.2</div><div class="video-title">Complex CSS Grid — 2025 Layout Showdown: Flexbox vs Grid Real Project Tutorial</div></a></li>
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=5FKvP3XO_bo" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">5.3</div><div class="video-title">CSS Complete Crash Course for Beginners (2025) — Learn &amp; Build a Responsive Project</div></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- WEEK 6 -->
+      <div class="week-item" id="w6">
+        <div class="week-header" onclick="toggleWeek('w6')">
+          <div class="week-num">WK<span>06</span></div>
+          <div class="week-title-block">
+            <div class="week-title">CMS Workflow &amp; Website Planning</div>
+            <div class="week-clo-tags"><span class="clo-tag tag-clo1">CLO 1</span><span class="clo-tag tag-clo2">CLO 2</span></div>
+          </div>
+          <div class="week-chevron">▼</div>
+        </div>
+        <div class="week-body">
+          <div class="week-concepts"><span class="week-concepts-label">Concepts&nbsp;</span>Sitemaps, content hierarchies, user permissions, and prototyping.</div>
+          <ul class="video-list">
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=R_UYM9yEuYg" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">6.1</div><div class="video-title">How to Create a Sitemap for Any Website in 2024 — Step-by-Step Design Process</div></a></li>
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=FJV41wBgMls" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">6.2</div><div class="video-title">WordPress Tutorial for Beginners (2026) — Build a Website From Scratch Using Free Theme &amp; Free Tools Only</div></a></li>
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=0myoSPfSL2c" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">6.3</div><div class="video-title">WordPress.org Tutorial for Beginners (2026) — Step-by-Step Full Course with Free Hosting &amp; Domain</div></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- WEEK 7 -->
+      <div class="week-item" id="w7">
+        <div class="week-header" onclick="toggleWeek('w7')">
+          <div class="week-num">WK<span>07</span></div>
+          <div class="week-title-block">
+            <div class="week-title">Introduction to Content Management Systems (CMS)</div>
+            <div class="week-clo-tags"><span class="clo-tag tag-clo1">CLO 1</span><span class="clo-tag tag-clo2">CLO 2</span></div>
+          </div>
+          <div class="week-chevron">▼</div>
+        </div>
+        <div class="week-body">
+          <div class="week-concepts"><span class="week-concepts-label">Concepts&nbsp;</span>Hosted vs. self-hosted platforms, local WordPress environments, dashboard walk-throughs.</div>
+          <ul class="video-list">
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=UZYpYutIrqU" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">7.1</div><div class="video-title">Best Way to Install WordPress Locally in 2025 — LocalWP Complete Guide</div></a></li>
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=OfPVCcSK4ns" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">7.2</div><div class="video-title">Install WordPress Locally for FREE on Mac/PC — Best Tool LocalWP 2025</div></a></li>
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=5okQFwLpDBE" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">7.3</div><div class="video-title">Install WordPress Locally on PC — Full Beginners Tutorial with LocalWP Walk-Through</div></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- WEEK 8 -->
+      <div class="week-item" id="w8">
+        <div class="week-header" onclick="toggleWeek('w8')">
+          <div class="week-num">WK<span>08</span></div>
+          <div class="week-title-block">
+            <div class="week-title">Content Management &amp; Website Publishing</div>
+            <div class="week-clo-tags"><span class="clo-tag tag-clo2">CLO 2</span></div>
+          </div>
+          <div class="week-chevron">▼</div>
+        </div>
+        <div class="week-body">
+          <div class="week-concepts"><span class="week-concepts-label">Concepts&nbsp;</span>Posts vs. pages, media bulk operations, reusable blocks, and publishing steps.</div>
+          <ul class="video-list">
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=FoahyPMRSTk" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">8.1</div><div class="video-title">How to Make a WordPress Website — Full Tutorial for Beginners (2025, LocalWP)</div></a></li>
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=V8Wu5N9uDyU" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">8.2</div><div class="video-title">LocalWP Download, Install &amp; Setup — Full Tutorial with WordPress Block Editor</div></a></li>
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=34C_A0mWS6k" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">8.3</div><div class="video-title">How to Install WordPress Using LocalWP — Pages, Posts &amp; Media Management Guide</div></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- WEEK 9 -->
+      <div class="week-item" id="w9">
+        <div class="week-header" onclick="toggleWeek('w9')">
+          <div class="week-num">WK<span>09</span></div>
+          <div class="week-title-block">
+            <div class="week-title">Themes, Plugins &amp; Website Customisation</div>
+            <div class="week-clo-tags"><span class="clo-tag tag-clo2">CLO 2</span></div>
+          </div>
+          <div class="week-chevron">▼</div>
+        </div>
+        <div class="week-body">
+          <div class="week-concepts"><span class="week-concepts-label">Concepts&nbsp;</span>Plugin configurations, widget areas, managing theme settings and limitations.</div>
+          <ul class="video-list">
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=4IwjAP7BwYY" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">9.1</div><div class="video-title">How to Install &amp; Customize WordPress Themes — A Complete Guide (2025)</div></a></li>
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=_lheH4unT0Q" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">9.2</div><div class="video-title">How to Customize Your Chosen WordPress Theme — Branding, Fonts &amp; Menus (2025)</div></a></li>
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=zxdHNNeTOq4" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">9.3</div><div class="video-title">Mastering WordPress Customization — Themes, Plugins &amp; Pro Tips (Live Webinar 2025)</div></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- WEEK 10 -->
+      <div class="week-item" id="w10">
+        <div class="week-header" onclick="toggleWeek('w10')">
+          <div class="week-num">WK<span>10</span></div>
+          <div class="week-title-block">
+            <div class="week-title">Child Themes &amp; Local Development Workflow</div>
+            <div class="week-clo-tags"><span class="clo-tag tag-clo2">CLO 2</span><span class="clo-tag tag-clo3">CLO 3</span></div>
+          </div>
+          <div class="week-chevron">▼</div>
+        </div>
+        <div class="week-body">
+          <div class="week-concepts"><span class="week-concepts-label">Concepts&nbsp;</span>Safe CSS overrides, creating child themes, staging environment synchronisation.</div>
+          <ul class="video-list">
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=eaZZTqMQ_kk" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">10.1</div><div class="video-title">WordPress Child Theme Tutorial 2025 — Safe Customizations &amp; Best Practices</div></a></li>
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=vS3BL18MoVI" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">10.2</div><div class="video-title">How to Create a Child Theme in WordPress in 2025 — Step-by-Step Tutorial</div></a></li>
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=AlTgvXT0u6o" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">10.3</div><div class="video-title">How to Create a Child Theme in WordPress — Safely Override Styles Without Losing Updates</div></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- WEEK 11 -->
+      <div class="week-item" id="w11">
+        <div class="week-header" onclick="toggleWeek('w11')">
+          <div class="week-num">WK<span>11</span></div>
+          <div class="week-title-block">
+            <div class="week-title">Web Hosting, Domains &amp; Deployment</div>
+            <div class="week-clo-tags"><span class="clo-tag tag-clo2">CLO 2</span><span class="clo-tag tag-clo3">CLO 3</span></div>
+          </div>
+          <div class="week-chevron">▼</div>
+        </div>
+        <div class="week-body">
+          <div class="week-concepts"><span class="week-concepts-label">Concepts&nbsp;</span>Domain naming, DNS records, production server configuration, and live deployments.</div>
+          <ul class="video-list">
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=r-pxzrmlOTY" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">11.1</div><div class="video-title">How to Choose a Domain Name &amp; Set Up Web Hosting — Step-by-Step Tutorial for Beginners</div></a></li>
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=hAyd6GuIBig" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">11.2</div><div class="video-title">Web Hosting Tutorial — DNS, Domain Names &amp; Basic Infrastructure of Every Website</div></a></li>
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=Tm1e9ItkpYo" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">11.3</div><div class="video-title">How to Host Your Own Website in 2025 — FREE SSL, Secure SSH &amp; Custom Domain</div></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- WEEK 12 -->
+      <div class="week-item" id="w12">
+        <div class="week-header" onclick="toggleWeek('w12')">
+          <div class="week-num">WK<span>12</span></div>
+          <div class="week-title-block">
+            <div class="week-title">Website Security, Backup &amp; Troubleshooting</div>
+            <div class="week-clo-tags"><span class="clo-tag tag-clo3">CLO 3</span></div>
+          </div>
+          <div class="week-chevron">▼</div>
+        </div>
+        <div class="week-body">
+          <div class="week-concepts"><span class="week-concepts-label">Concepts&nbsp;</span>Automated updates, staging servers, plugin conflicts, and recovery mode.</div>
+          <ul class="video-list">
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=EjcRzyL49S8" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">12.1</div><div class="video-title">Secure Your WordPress Website 2026 — Solid Security Basic &amp; Pro Plugin Tutorial</div></a></li>
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=YQmPcqzOC8Y" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">12.2</div><div class="video-title">How to Backup &amp; Restore Your WordPress Website with UpdraftPlus (2025 Full Guide)</div></a></li>
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=pfVS6qoGPVU" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">12.3</div><div class="video-title">4 Easy Steps to Bulletproof Your WordPress Site in 2025 — Security &amp; Hardening</div></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- WEEK 13 -->
+      <div class="week-item" id="w13">
+        <div class="week-header" onclick="toggleWeek('w13')">
+          <div class="week-num">WK<span>13</span></div>
+          <div class="week-title-block">
+            <div class="week-title">Advanced Workflow &amp; Final Website Project</div>
+            <div class="week-clo-tags"><span class="clo-tag tag-clo2">CLO 2</span><span class="clo-tag tag-clo3">CLO 3</span></div>
+          </div>
+          <div class="week-chevron">▼</div>
+        </div>
+        <div class="week-body">
+          <div class="week-concepts"><span class="week-concepts-label">Concepts&nbsp;</span>Automation tools (Gulp/Grunt), static site generators, block rendering with React.</div>
+          <ul class="video-list">
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=IJ85kCdqWao" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">13.1</div><div class="video-title">React Course for Beginners with Tailwind CSS — Modern Frontend Web Development (2025)</div></a></li>
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=hbJiwm5YL5Q" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">13.2</div><div class="video-title">WordPress Plugin Development — Gutenberg Blocks, React &amp; Build Workflow</div></a></li>
+            <li><a class="video-item" href="https://www.youtube.com/watch?v=EerdGm-ehJQ" target="_blank" rel="noopener"><div class="play-icon">▶</div><div class="video-num">13.3</div><div class="video-title">JavaScript Full Course — Beginner to Pro (Includes Modern Tooling &amp; Project Build)</div></a></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="note-banner">
+      <div class="note-icon">📌</div>
+      <div><strong>Week 14</strong> is dedicated entirely to final consultations and system project submission reviews with Sir Faiz. No new content — come prepared with your completed project.</div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="divider">
+
+<div id="resources">
+  <div class="section">
+    <div class="section-subtitle">Bookshelf &amp; Links</div>
+    <h2 class="section-title">Learning Resources</h2>
+    <div class="resources-grid">
+      <div class="resource-card">
+        <h4>📖 Main Reference Texts</h4>
+        <ul>
+          <li>Byers, T. (2021). <em>WordPress: The Missing Manual.</em> O'Reilly Media.</li>
+          <li>Krol, E. (2019). <em>The Whole Internet: User's Guide &amp; Catalog.</em> O'Reilly Media.</li>
+        </ul>
+      </div>
+      <div class="resource-card">
+        <h4>🔗 Quick Access Links</h4>
+        <ul>
+          <li>WordPress.org Official Documentation</li>
+          <li>MDN Web Docs — HTML &amp; CSS Reference</li>
+          <li>Google Fonts — Typography Library</li>
+          <li>LocalWP — Local Development Tool</li>
+        </ul>
+      </div>
+      <div class="resource-card">
+        <h4>🛠 Tools &amp; Software</h4>
+        <ul>
+          <li>Visual Studio Code (Code Editor)</li>
+          <li>LocalWP (Local WordPress Environment)</li>
+          <li>Figma (UI/UX Prototyping)</li>
+          <li>Browser DevTools (Debug &amp; Inspect)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>CDDS2413 Web Development</strong> &nbsp;·&nbsp; Faculty of Creative Arts and Design (FCAD) &nbsp;·&nbsp; University of Cyberjaya &nbsp;·&nbsp; April 2026 Semester<br>
+  <span style="opacity:0.5;font-size:0.68rem;margin-top:0.4rem;display:block;">Course Lecturer: Mohd Faiz bin Alias &nbsp;·&nbsp; 3 Credits · 120 SLT Hours</span>
+</footer>
+
+<script>
+  function toggleWeek(id) {
+    document.getElementById(id).classList.toggle('open');
+    updateToggleBtn();
+  }
+  function toggleAll() {
+    const items = document.querySelectorAll('.week-item');
+    const anyOpen = [...items].some(i => i.classList.contains('open'));
+    items.forEach(i => anyOpen ? i.classList.remove('open') : i.classList.add('open'));
+    updateToggleBtn();
+  }
+  function updateToggleBtn() {
+    const items = document.querySelectorAll('.week-item');
+    const allOpen = [...items].every(i => i.classList.contains('open'));
+    document.getElementById('toggleAllBtn').textContent = allOpen ? 'Collapse All' : 'Expand All';
+  }
+</script>
+</body>
+</html>
